@@ -1,0 +1,93 @@
+# smoaicli Configuration Example
+# Copy this to .smoaicli/config.yaml in your project directory
+
+# Model cache directory (default: ~/.cache/models)
+models_cache: "~/.cache/models"
+
+# Model configuration - can be a simple string (model name) or full config
+# Simple format:
+model: "mistral-7b-instruct"
+
+# Full format (uncomment to use):
+# model:
+#   path: "mistral-7b-instruct"
+#   context_size: 131072
+#   gpu_layers: -1  # -1 = auto, 0 = CPU only
+
+# Context window size (overrides model.context_size)
+context: 131072
+
+# System prompt file (relative to CWD or absolute)
+system_prompt: "AGENT.md"
+
+# Enable tool calling
+tools_enabled: true
+
+# Logging configuration
+logging:
+  level: "info"  # debug, info, warn, error
+  file: ".smoaicli/logs/smoaicli.log"
+
+# Tool definitions
+tools:
+  # Plugin directory (default: ~/.local/smoaicli/plugins)
+  plugin_path: "~/.local/smoaicli/plugins"
+
+  mcp_local:
+    # Example local MCP server
+    # - name: "filesystem"
+    #   command: "mcp-server-filesystem"
+    #   args: ["--root", "/home/user"]
+    #   require_approval: false
+    #   timeout: 30s
+
+  mcp_http:
+    # Example HTTP MCP server with API key
+    # - name: "weather"
+    #   url: "http://localhost:8080/mcp"
+    #   require_approval: true
+    #   timeout: 60s
+    #   retry:
+    #     max_attempts: 3
+    #     backoff: "exponential"
+    #     initial_delay: 1s
+    #   headers:
+    #     X-API-Key: "${WEATHER_API_KEY}"
+
+    # Example HTTP MCP server with OAuth2
+    # - name: "enterprise-api"
+    #   url: "https://api.example.com/mcp"
+    #   require_approval: true
+    #   timeout: 120s
+    #   retry:
+    #     max_attempts: 3
+    #     backoff: "exponential"
+    #     initial_delay: 1s
+    #   oauth2:
+    #     client_id: "${OAUTH_CLIENT_ID}"
+    #     client_secret: "${OAUTH_CLIENT_SECRET}"
+    #     token_url: "https://auth.example.com/oauth2/token"
+    #     scopes: ["read", "write"]
+
+  plugins:
+    # Standard plugin (provides execute, file_*, dir_*, current_datetime tools)
+    - name: "standard"
+      path: "standard.so"  # Relative to plugin_path
+      require_approval: true
+
+    # Example custom plugin with absolute path
+    # - name: "custom"
+    #   path: "/path/to/custom.so"
+    #   require_approval: false
+
+# Context compression
+compression:
+  enabled: true
+  threshold: 0.9  # Trigger at 90% capacity
+  keep_recent: 10  # Keep last N messages intact
+
+# UI preferences
+ui:
+  theme: "auto"  # auto, dark, light
+  show_tokens: true
+  show_timestamps: true

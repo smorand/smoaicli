@@ -1,0 +1,44 @@
+# Binaries
+bin/
+build/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/smoaicli
+
+# Test binary, built with 'go test -c'
+*.test
+
+# Output of the go coverage tool
+coverage/
+*.out
+
+# Dependency directories
+vendor/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local config (use .smoaicli.example.yaml as template)
+.smoaicli.yaml
+
+# Session data
+.smoaicli/
+
+# Debug logs
+debug.log
+*.log
+
+# Temporary files
+tmp/
+temp/
