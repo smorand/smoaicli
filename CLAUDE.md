@@ -5,7 +5,7 @@
 **smoaicli** is a local-first AI chat CLI using GGUF models with rich terminal UI, conversation persistence, and extensible tool support.
 
 **Tech Stack:**
-- Go 1.23+
+- Go 1.25+
 - Cobra/Viper (CLI/Config)
 - Bubble Tea/Lip Gloss/Glamour (Terminal UI)
 - zerolog (Logging)
@@ -141,10 +141,12 @@ Config file: `.smoaicli/config.yaml` in current directory
 
 | Path | Description |
 |------|-------------|
+| `~/.local/share/smoaicli/config.yaml` | Configuration file (override: `SMOAICLI_DATA_DIR`) |
+| `~/.local/share/smoaicli/credentials/` | OAuth tokens (override: `SMOAICLI_DATA_DIR`) |
+| `~/.local/share/smoaicli/plugins/` | Plugins path (override: `SMOAICLI_DATA_DIR`) |
+| `~/.cache/smoaicli/sessions/` | Session data directory (override: `SMOAICLI_CACHE_DIR`) |
+| `~/.cache/smoaicli/logs/` | Log files directory (override: `SMOAICLI_CACHE_DIR`) |
 | `~/.cache/models` | Models cache directory |
-| `~/.cache/smoaicli/logs/` | Log files directory |
-| `~/.cache/smoaicli/sessions/` | Session data directory |
-| `~/.local/smoaicli/plugins/` | Plugins path |
 
 ### Log Files
 
@@ -163,7 +165,7 @@ Session-oriented logging with format `<session-id>-<type>.log`:
 | `session.data_dir` | `~/.cache/smoaicli/sessions/` | Session storage |
 | `logging.dir` | `~/.cache/smoaicli/logs/` | Log directory |
 | `conversation.temperature` | `0.7` | Generation temperature |
-| `tools.plugin_path` | `~/.local/smoaicli/plugins/` | Plugins directory |
+| `tools.plugin_path` | `~/.local/share/smoaicli/plugins/` | Plugins directory |
 
 ### Standard Plugin Tools
 

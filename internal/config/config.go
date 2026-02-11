@@ -269,9 +269,31 @@ func (c *Config) expandPaths() {
 	c.Logging.Dir = expandPath(c.Logging.Dir)
 }
 
+// dataDir returns the application data directory.
+// Uses SMOAICLI_DATA_DIR env var if set, otherwise ~/.local/share/smoaicli.
+func dataDir() string {
+	if dir := os.Getenv("SMOAICLI_DATA_DIR"); dir != "" {
+		return dir
+	}
+	home, _ := os.UserHomeDir()
+	return filepath.Join(home, ".local", "share", "smoaicli")
+}
+
+// cacheDir returns the application cache directory.
+// Uses SMOAICLI_CACHE_DIR env var if set, otherwise ~/.cache/smoaicli.
+func cacheDir() string {
+	if dir := os.Getenv("SMOAICLI_CACHE_DIR"); dir != "" {
+		return dir
+	}
+	home, _ := os.UserHomeDir()
+	return filepath.Join(home, ".cache", "smoaicli")
+}
+
 // setDefaults sets default configuration values.
 func setDefaults() {
 	home, _ := os.UserHomeDir()
+	data := dataDir()
+	cache := cacheDir()
 
 	// Models cache default
 	viper.SetDefault("models_cache", filepath.Join(home, ".cache", "models"))
@@ -291,8 +313,8 @@ func setDefaults() {
 	viper.SetDefault("inference.batch_size", 512)
 	viper.SetDefault("inference.threads", 0)
 
-	// Session defaults
-	viper.SetDefault("session.data_dir", filepath.Join(home, ".cache", "smoaicli", "sessions"))
+	// Session defaults (ephemeral → cache dir)
+	viper.SetDefault("session.data_dir", filepath.Join(cache, "sessions"))
 	viper.SetDefault("session.auto_save", true)
 	viper.SetDefault("session.max_sessions", 100)
 
@@ -304,10 +326,10 @@ func setDefaults() {
 	viper.SetDefault("conversation.top_p", 0.9)
 	viper.SetDefault("conversation.repeat_penalty", 1.1)
 
-	// Tools defaults
+	// Tools defaults (persistent → data dir)
 	viper.SetDefault("tools_enabled", true)
 	viper.SetDefault("tools.enabled", true)
-	viper.SetDefault("tools.plugin_path", filepath.Join(home, ".local", "smoaicli", "plugins"))
+	viper.SetDefault("tools.plugin_path", filepath.Join(data, "plugins"))
 	viper.SetDefault("tools.auto_approve", []string{})
 
 	// Compression defaults
@@ -322,7 +344,7 @@ func setDefaults() {
 	viper.SetDefault("ui.show_tokens", true)
 	viper.SetDefault("ui.max_width", 120)
 
-	// Logging defaults
+	// Logging defaults (ephemeral → cache dir)
 	viper.SetDefault("logging.level", "info")
-	viper.SetDefault("logging.dir", filepath.Join(home, ".cache", "smoaicli", "logs"))
+	viper.SetDefault("logging.dir", filepath.Join(cache, "logs"))
 }

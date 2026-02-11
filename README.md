@@ -24,7 +24,7 @@ make build
 
 ### Requirements
 
-- Go 1.23+
+- Go 1.25+
 - llama.cpp server (for inference)
 - A GGUF model file
 
@@ -39,16 +39,18 @@ make build
 
 ## Configuration
 
-smoaicli looks for configuration in `.smoaicli/config.yaml` in the current directory.
+smoaicli looks for configuration in `~/.local/share/smoaicli/config.yaml` (override with `SMOAICLI_DATA_DIR` env var).
 
 ### Default Paths
 
-| Path | Description |
-|------|-------------|
-| `~/.cache/models` | Models cache directory |
-| `~/.cache/smoaicli/logs/` | Log files (session-oriented: `<session-id>-app.log`, `<session-id>-llama.log`) |
-| `~/.cache/smoaicli/sessions/` | Session data directory |
-| `~/.local/smoaicli/plugins/` | Go plugins directory |
+| Path | Description | Override |
+|------|-------------|----------|
+| `~/.local/share/smoaicli/config.yaml` | Configuration file | `SMOAICLI_DATA_DIR` |
+| `~/.local/share/smoaicli/credentials/` | OAuth tokens | `SMOAICLI_DATA_DIR` |
+| `~/.local/share/smoaicli/plugins/` | Go plugins | `SMOAICLI_DATA_DIR` |
+| `~/.cache/smoaicli/sessions/` | Session data | `SMOAICLI_CACHE_DIR` |
+| `~/.cache/smoaicli/logs/` | Log files (`<session-id>-app.log`, `<session-id>-llama.log`) | `SMOAICLI_CACHE_DIR` |
+| `~/.cache/models` | Models cache directory | `models_cache` config |
 
 ### Example Configuration
 
@@ -98,7 +100,7 @@ logging:
 
 # Tools
 tools:
-  plugin_path: "~/.local/smoaicli/plugins"
+  plugin_path: "~/.local/share/smoaicli/plugins"
   auto_approve: []              # Regex patterns for auto-approved tools
 
   mcp_local:

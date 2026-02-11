@@ -36,11 +36,16 @@ type Handler struct {
 
 // NewHandler creates a new command handler.
 func NewHandler(cfg *config.Config, logger *logging.Logger, toolsManager *tools.Manager) *Handler {
-	home, _ := os.UserHomeDir()
+	// Use SMOAICLI_DATA_DIR if set, otherwise ~/.local/share/smoaicli
+	configDir := os.Getenv("SMOAICLI_DATA_DIR")
+	if configDir == "" {
+		home, _ := os.UserHomeDir()
+		configDir = filepath.Join(home, ".local", "share", "smoaicli")
+	}
 	return &Handler{
 		cfg:          cfg,
 		logger:       logger.WithComponent("commands"),
-		configDir:    filepath.Join(home, ".smoaicli"),
+		configDir:    configDir,
 		toolsManager: toolsManager,
 	}
 }
@@ -433,7 +438,7 @@ func (h *Handler) cmdConfWrite() (*Result, error) {
 		return nil, fmt.Errorf("failed to marshal config: %w", err)
 	}
 
-	if err := os.WriteFile(configPath, data, 0o644); err != nil {
+	if err := os.WriteFile(configPath, data, 0o600); err != nil {
 		return nil, fmt.Errorf("failed to write config: %w", err)
 	}
 

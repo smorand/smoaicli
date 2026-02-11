@@ -70,8 +70,13 @@ func init() {
 }
 
 func initConfig() {
-	// Config file is .smoaicli/config.yaml in current directory
-	viper.AddConfigPath(".smoaicli")
+	// Config file in data directory (~/.local/share/smoaicli/ or SMOAICLI_DATA_DIR)
+	dataDir := os.Getenv("SMOAICLI_DATA_DIR")
+	if dataDir == "" {
+		home, _ := os.UserHomeDir()
+		dataDir = filepath.Join(home, ".local", "share", "smoaicli")
+	}
+	viper.AddConfigPath(dataDir)
 	viper.SetConfigType("yaml")
 	viper.SetConfigName("config")
 
